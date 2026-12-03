@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Users, CalendarDays, CheckCircle, Clock, LogOut } from "lucide-react";
+import { Users, CheckCircle, Clock, LogOut, Trash2 } from "lucide-react";
 
 export default function AdminPage() {
  const [bookings, setBookings] = useState<any[]>([]);const [checkingLogin, setCheckingLogin] = useState(true);
@@ -40,6 +40,26 @@ export default function AdminPage() {
   setBookings((currentBookings) => {
     const updatedBookings = currentBookings.map((booking) =>
       booking.id === id ? { ...booking, status } : booking
+    );
+
+    localStorage.setItem(
+      "firezoneBookings",
+      JSON.stringify(updatedBookings)
+    );
+
+    return updatedBookings;
+  });
+};
+
+const deleteBooking = (id: number) => {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this booking?"
+  );
+
+  if (!confirmDelete) return;
+  setBookings((currentBookings) => {
+    const updatedBookings = currentBookings.filter(
+      (booking) => booking.id !== id
     );
 
     localStorage.setItem(
@@ -161,19 +181,28 @@ if (checkingLogin) {
                       </span>
                     </td>
 
-                    <td className="p-4">
-                      <select
-                        value={booking.status}
-                        onChange={(e) =>
-                          updateStatus(booking.id, e.target.value)
-                        }
-                        className="rounded-lg border border-zinc-700 bg-black p-2 text-sm text-white"
-                      >
-                        <option value="Pending">Pending</option>
-                        <option value="Confirmed">Confirmed</option>
-                        <option value="Completed">Completed</option>
-                      </select>
-                    </td>
+                   <td className="p-4">
+  <div className="flex flex-col gap-2">
+    <select
+      value={booking.status}
+      onChange={(e) =>
+        updateStatus(booking.id, e.target.value)
+      }
+      className="rounded-lg border border-zinc-700 bg-black p-2 text-sm text-white"
+    >
+      <option value="Pending">Pending</option>
+      <option value="Confirmed">Confirmed</option>
+      <option value="Completed">Completed</option>
+    </select>
+
+    <button
+      onClick={() => deleteBooking(booking.id)}
+      className="rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white hover:bg-red-700"
+    >
+      Delete Booking
+    </button>
+  </div>
+</td>
                   </tr>
                 ))}
               </tbody>
