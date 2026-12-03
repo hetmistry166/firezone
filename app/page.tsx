@@ -10,6 +10,10 @@ export default function Home() {
   const [selectedZone, setSelectedZone] = useState("PC Gaming");
   const [hours, setHours] = useState(1);
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [customerName, setCustomerName] = useState("");
+const [customerEmail, setCustomerEmail] = useState("");
+const [customerPhone, setCustomerPhone] = useState("");
+const [bookingDate, setBookingDate] = useState("");
 
   const prices: { [key: string]: number } = {
     "PC Gaming": 100,
@@ -217,6 +221,43 @@ export default function Home() {
 
       <div>
         <h3 className="mb-6 text-2xl font-bold text-white">
+  Customer Details
+</h3>
+
+<div className="mb-6 space-y-4">
+  <input
+    type="text"
+    placeholder="Full Name"
+    value={customerName}
+    onChange={(e) => setCustomerName(e.target.value)}
+    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-white outline-none focus:border-red-500"
+  />
+
+  <input
+    type="email"
+    placeholder="Email Address"
+    value={customerEmail}
+    onChange={(e) => setCustomerEmail(e.target.value)}
+    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-white outline-none focus:border-red-500"
+  />
+
+  <input
+    type="tel"
+    placeholder="Phone Number"
+    value={customerPhone}
+    onChange={(e) => setCustomerPhone(e.target.value)}
+    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-white outline-none focus:border-red-500"
+  />
+
+  <input
+    type="date"
+    value={bookingDate}
+    onChange={(e) => setBookingDate(e.target.value)}
+    min={new Date().toISOString().split("T")[0]}
+    className="w-full rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-white outline-none focus:border-red-500"
+  />
+</div>
+        <h3 className="mb-6 text-2xl font-bold text-white">
           Select Your Gaming Zone
         </h3>
 
@@ -307,7 +348,19 @@ export default function Home() {
             READY TO PLAY!
           </h3>
           <p className="mt-4 text-zinc-400">
-            Your booking selection is ready.
+           Your booking selection is ready, {customerName}!
+           {selectedZone} · {hours} Hour(s)
+           <p className="mt-2 text-sm text-zinc-400">
+  Email: {customerEmail}
+</p>
+
+<p className="mt-1 text-sm text-zinc-400">
+  Phone: {customerPhone}
+</p>
+
+<p className="mt-1 text-sm text-zinc-400">
+  Booking Date: {bookingDate}
+</p>
           </p>
           <p className="mt-4 font-bold text-white">
             {selectedZone} · {hours} Hour(s)
