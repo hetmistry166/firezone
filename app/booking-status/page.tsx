@@ -7,25 +7,27 @@ import { Search, Gamepad2, Crosshair, Zap } from "lucide-react";
 
 export default function BookingStatus() {
   const [bookingId, setBookingId] = useState("");
+  const [phone, setPhone] = useState("");
   const [booking, setBooking] = useState<any>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const checkBooking = async () => {
-    if (!bookingId.trim()) {
-      setMessage("Please enter your Booking ID.");
-      setBooking(null);
-      return;
-    }
+   if (!/^[6-9]\d{9}$/.test(phone)) {
+  setMessage("Please enter a valid 10-digit Indian mobile number.");
+  setBooking(null);
+  return;
+}
 
     setLoading(true);
     setMessage("");
     setBooking(null);
 
     try {
-      const response = await fetch(
-        `/api/booking-status?id=${encodeURIComponent(bookingId)}`
-      );
+     const response = await fetch(
+  `/api/booking-status?id=${encodeURIComponent(bookingId)}&phone=${encodeURIComponent(phone)}`
+);
+    
 
       const result = await response.json();
 
@@ -102,6 +104,14 @@ export default function BookingStatus() {
               placeholder="Example: 1"
               className="min-w-0 flex-1 rounded-xl border border-zinc-700 bg-black px-5 py-4 text-white outline-none transition focus:border-red-500 focus:shadow-[0_0_20px_rgba(239,68,68,0.15)]"
             />
+            <input
+  type="tel"
+  value={phone}
+  onChange={(e) => setPhone(e.target.value)}
+  placeholder="Enter registered mobile number"
+  maxLength={10}
+  className="w-full rounded-xl border border-zinc-700 bg-black px-5 py-4 text-white outline-none transition focus:border-red-500 focus:shadow-[0_0_20px_rgba(239,68,68,0.15)]"
+/>
 
             <button
               type="button"
