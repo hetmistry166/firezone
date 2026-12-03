@@ -88,6 +88,9 @@ if (!/^[6-9]\d{9}$/.test(customerPhone)) {
           <a href="#zones" className="hover:text-red-500">Gaming Zones</a>
           <a href="#about" className="hover:text-red-500">About</a>
           <a href="#contact" className="hover:text-red-500">Contact</a>
+          <a href="/booking-status" className="hover:text-red-500">
+  Check Booking
+</a>
         </div>
 
         <a
