@@ -247,19 +247,23 @@ if (checkingLogin) {
           <div className="overflow-x-auto">
             <table className="w-full min-w-225 text-left">
               <thead className="bg-zinc-950 text-sm text-zinc-400">
-                <tr>
-                  <th className="p-4">Customer</th>
-                  <th className="p-4">Gaming Zone</th>
-                  <th className="p-4">Date</th>
-                  <th className="p-4">Total</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Manage</th>
-                </tr>
-              </thead>
+  <tr>
+    <th className="p-4">Booking ID</th>
+    <th className="p-4">Customer</th>
+    <th className="p-4">Gaming Zone</th>
+    <th className="p-4">Date</th>
+    <th className="p-4">Total</th>
+    <th className="p-4">Status</th>
+    <th className="p-4">Manage</th>
+  </tr>
+</thead>
 
               <tbody>
                {filteredBookings.map((booking) => (
                   <tr key={booking.id} className="border-t border-zinc-800">
+                    <td className="p-4">
+                      <p className="font-bold text-red-500">#{booking.id}</p>
+                    </td>
                     <td className="p-4">
                       <p className="font-bold">{booking.name}</p>
                       <p className="text-xs text-zinc-400">{booking.email}</p>

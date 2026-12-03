@@ -10,6 +10,7 @@ export default function Home() {
   const [selectedZone, setSelectedZone] = useState("PC Gaming");
   const [hours, setHours] = useState(1);
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [bookingId, setBookingId] = useState("");
   const [customerName, setCustomerName] = useState("");
 const [customerEmail, setCustomerEmail] = useState("");
 const [customerPhone, setCustomerPhone] = useState("");
@@ -68,6 +69,7 @@ if (!/^[6-9]\d{9}$/.test(customerPhone)) {
       alert(result.message || "Booking failed.");
       return;
     }
+    setBookingId(String(result.booking.id));
 
     setShowConfirmation(true);
   } catch {
@@ -401,6 +403,9 @@ if (!/^[6-9]\d{9}$/.test(customerPhone)) {
       <h3 className="text-3xl font-black text-white">
         READY TO PLAY!
       </h3>
+      <p className="mt-3 font-bold text-red-500">
+  Booking ID: #{bookingId}
+</p>
 
       <p className="mt-4 text-zinc-400">
         Your booking selection is ready, {customerName}!
