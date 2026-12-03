@@ -23,6 +23,29 @@ const [bookingDate, setBookingDate] = useState("");
 
   const totalPrice = prices[selectedZone] * hours;
   const confirmBooking = async () => {
+  const today = new Date();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+  alert("Please enter a valid email address.");
+  return;
+}
+
+if (!/^[6-9]\d{9}$/.test(customerPhone)) {
+  alert("Please enter a valid 10-digit Indian mobile number.");
+  return;
+}
+  today.setHours(0, 0, 0, 0);
+
+  const selectedDate = new Date(`${bookingDate}T00:00:00`);
+
+  if (
+    !bookingDate ||
+    Number.isNaN(selectedDate.getTime()) ||
+    selectedDate < today
+  ) {
+    alert("Please select today or a future booking date.");
+    return;
+  }
+
   try {
     const response = await fetch("/api/bookings", {
       method: "POST",
@@ -280,6 +303,7 @@ const [bookingDate, setBookingDate] = useState("");
 
   <input
     type="date"
+    min={new Date().toISOString().split("T")[0]}
     value={bookingDate}
     onChange={(e) => setBookingDate(e.target.value)}
     
