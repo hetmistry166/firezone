@@ -1,10 +1,34 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Users, CalendarDays, CheckCircle, Clock } from "lucide-react";
+import { LayoutDashboard, Users, CalendarDays, CheckCircle, Clock, LogOut } from "lucide-react";
 
 export default function AdminPage() {
- const [bookings, setBookings] = useState<any[]>([]);
+ const [bookings, setBookings] = useState<any[]>([]);const [checkingLogin, setCheckingLogin] = useState(true);
+ const handleLogout = async () => {
+  await fetch("/api/admin/logout", {
+    method: "POST",
+  });
+
+  window.location.href = "/admin-login";
+};
+ useEffect(() => {
+  const checkLogin = async () => {
+    try {
+      const response = await fetch("/api/admin/session");
+
+      if (response.ok) {
+        setCheckingLogin(false);
+      } else {
+        window.location.href = "/admin-login";
+      }
+    } catch {
+      window.location.href = "/admin-login";
+    }
+  };
+
+  checkLogin();
+}, []);
  useEffect(() => {
   const savedBookings = localStorage.getItem("firezoneBookings");
 
@@ -19,7 +43,13 @@ export default function AdminPage() {
       )
     );
   };
-
+if (checkingLogin) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-black text-xl font-bold text-red-500">
+      Verifying Admin Login...
+    </div>
+  );
+}
   return (
     <main className="min-h-screen bg-black px-6 py-10 text-white">
       <div className="mx-auto max-w-7xl">
@@ -34,9 +64,13 @@ export default function AdminPage() {
             </h1>
           </div>
 
-          <div className="rounded-xl border border-red-900 bg-zinc-900 px-5 py-3">
-            <span className="font-bold text-red-500">●</span> Admin Panel
-          </div>
+         <button
+  onClick={handleLogout}
+  className="flex items-center gap-2 rounded-xl border border-red-600 bg-red-600 px-5 py-3 font-bold text-white transition hover:bg-red-700"
+>
+  <LogOut size={18} />
+  Logout
+</button>
         </div>
 
         <div className="mb-10 grid gap-5 md:grid-cols-3">
