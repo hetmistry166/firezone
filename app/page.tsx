@@ -1,69 +1,145 @@
-import Image from "next/image";
+
+"use client";
+
+import { motion } from "framer-motion";
+import { Gamepad2, Zap, Trophy, ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="min-h-screen overflow-hidden bg-[#080808] text-white">
+      <nav className="flex items-center justify-between border-b border-white/10 px-8 py-6">
+        <h1 className="text-2xl font-black tracking-widest">
+          FIRE<span className="text-red-500">ZONE</span>
+        </h1>
+
+        <div className="hidden gap-8 text-sm text-gray-400 md:flex">
+          <a href="#home" className="hover:text-red-500">Home</a>
+          <a href="#zones" className="hover:text-red-500">Gaming Zones</a>
+          <a href="#about" className="hover:text-red-500">About</a>
+          <a href="#contact" className="hover:text-red-500">Contact</a>
+        </div>
+
+        <a
+          href="#zones"
+          className="rounded-full bg-red-600 px-6 py-3 text-sm font-bold transition hover:bg-red-500"
+        >
+          BOOK NOW
+        </a>
+      </nav>
+
+      <section
+        id="home"
+        className="relative flex min-h-[85vh] items-center px-8 py-20 md:px-20"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_50%,rgba(220,38,38,0.18),transparent_55%)]" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
+          className="relative z-10 max-w-3xl"
+        >
+          <p className="mb-6 font-bold tracking-[0.4em] text-red-500">
+            WELCOME TO THE NEXT LEVEL
+          </p>
+
+          <h2 className="text-6xl font-black leading-tight md:text-8xl">
+            PLAY
+            <br />
+            <span className="text-red-600">WITHOUT</span>
+            <br />
+            LIMITS.
+          </h2>
+
+          <p className="mt-7 max-w-xl text-lg leading-8 text-gray-400">
+            Experience next-level gaming, powerful machines,
+            competitive matches and unforgettable moments.
+            Your gaming arena starts here.
+          </p>
+
+          <div className="mt-10 flex flex-wrap gap-4">
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#zones"
+              className="flex items-center gap-3 rounded-full bg-red-600 px-8 py-4 font-bold transition hover:scale-105 hover:bg-red-500"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              EXPLORE ARENA <ArrowRight size={18} />
+            </a>
+
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#about"
+              className="rounded-full border border-white/20 px-8 py-4 font-bold transition hover:border-red-500"
             >
-              Learning
-            </a>{" "}
-            center.
+              DISCOVER MORE
+            </a>
+          </div>
+        </motion.div>
+
+        <div className="absolute bottom-12 right-12 hidden text-right md:block">
+          <p className="text-6xl font-black text-red-600">24/7</p>
+          <p className="text-xs tracking-[0.3em] text-gray-400">
+            GAMING ENERGY
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section id="zones" className="px-8 py-24 md:px-20">
+        <div className="mb-12">
+          <p className="font-bold tracking-[0.3em] text-red-500">CHOOSE YOUR BATTLE</p>
+          <h2 className="mt-3 text-4xl font-black md:text-5xl">
+            ENTER THE ARENA
+          </h2>
         </div>
-      </main>
-    </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            { name: "PC GAMING", icon: Gamepad2, price: "₹100", detail: "Powerful gaming PCs and competitive gameplay." },
+            { name: "PLAYSTATION", icon: Trophy, price: "₹150", detail: "Enjoy console gaming with your friends." },
+            { name: "VIP GAMING", icon: Zap, price: "₹250", detail: "Premium gaming experience with exclusive comfort." },
+          ].map((zone) => {
+            const Icon = zone.icon;
+            return (
+              <motion.div
+                key={zone.name}
+                whileHover={{ y: -8 }}
+                className="rounded-2xl border border-white/10 bg-[#111111] p-8 transition hover:border-red-600/60"
+              >
+                <Icon className="mb-8 text-red-500" size={38} />
+                <h3 className="text-2xl font-black">{zone.name}</h3>
+                <p className="mt-4 min-h-14 text-sm leading-6 text-gray-400">
+                  {zone.detail}
+                </p>
+                <p className="mt-7 text-3xl font-black">
+                  {zone.price}
+                  <span className="text-sm font-normal text-gray-500"> / hour</span>
+                </p>
+                <a
+                  href="#contact"
+                  className="mt-7 inline-flex items-center gap-2 font-bold text-red-500 hover:text-red-400"
+                >
+                  BOOK YOUR SLOT <ArrowRight size={16} />
+                </a>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="about" className="border-y border-white/10 bg-[#101010] px-8 py-20 text-center">
+        <p className="font-bold tracking-[0.3em] text-red-500">MORE THAN JUST GAMING</p>
+        <h2 className="mt-5 text-4xl font-black md:text-6xl">
+          YOUR GAME. YOUR RULES.
+        </h2>
+        <p className="mx-auto mt-6 max-w-2xl leading-7 text-gray-400">
+          FIREZONE is built for gamers who want more.
+          Discover your arena, challenge your friends and
+          make every gaming session count.
+        </p>
+      </section>
+
+      <footer id="contact" className="flex flex-col justify-between gap-4 px-8 py-10 text-sm text-gray-500 md:flex-row md:px-20">
+        <p>© 2026 FIREZONE. ALL RIGHTS RESERVED.</p>
+        <p className="font-bold tracking-widest text-white">BUILT FOR GAMERS.</p>
+      </footer>
+    </main>
   );
 }
