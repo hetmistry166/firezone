@@ -37,12 +37,19 @@ export default function AdminPage() {
   }
 }, []);
   const updateStatus = (id: number, status: string) => {
-    setBookings((currentBookings) =>
-      currentBookings.map((booking) =>
-        booking.id === id ? { ...booking, status } : booking
-      )
+  setBookings((currentBookings) => {
+    const updatedBookings = currentBookings.map((booking) =>
+      booking.id === id ? { ...booking, status } : booking
     );
-  };
+
+    localStorage.setItem(
+      "firezoneBookings",
+      JSON.stringify(updatedBookings)
+    );
+
+    return updatedBookings;
+  });
+};
 if (checkingLogin) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-black text-xl font-bold text-red-500">
