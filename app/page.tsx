@@ -97,47 +97,76 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="zones" className="px-8 py-24 md:px-20">
-        <div className="mb-12">
-          <p className="font-bold tracking-[0.3em] text-red-500">CHOOSE YOUR BATTLE</p>
-          <h2 className="mt-3 text-4xl font-black md:text-5xl">
-            ENTER THE ARENA
-          </h2>
-        </div>
+      
+<section id="zones" className="px-8 py-24 md:px-20">
+  <div className="mb-12">
+    <p className="font-bold tracking-[0.3em] text-red-500">
+      CHOOSE YOUR BATTLE
+    </p>
+    <h2 className="mt-3 text-4xl font-black md:text-5xl">
+      ENTER THE ARENA
+    </h2>
+    <p className="mt-4 text-gray-400">
+      Choose your setup. Enter your gaming world.
+    </p>
+  </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            { name: "PC GAMING", icon: Gamepad2, price: "₹100", detail: "Powerful gaming PCs and competitive gameplay." },
-            { name: "PLAYSTATION", icon: Trophy, price: "₹150", detail: "Enjoy console gaming with your friends." },
-            { name: "VIP GAMING", icon: Zap, price: "₹250", detail: "Premium gaming experience with exclusive comfort." },
-          ].map((zone) => {
-            const Icon = zone.icon;
-            return (
-              <motion.div
-                key={zone.name}
-                whileHover={{ y: -8 }}
-                className="rounded-2xl border border-white/10 bg-[#111111] p-8 transition hover:border-red-600/60"
-              >
-                <Icon className="mb-8 text-red-500" size={38} />
-                <h3 className="text-2xl font-black">{zone.name}</h3>
-                <p className="mt-4 min-h-14 text-sm leading-6 text-gray-400">
-                  {zone.detail}
-                </p>
-                <p className="mt-7 text-3xl font-black">
-                  {zone.price}
-                  <span className="text-sm font-normal text-gray-500"> / hour</span>
-                </p>
-                <a
-                  href="#contact"
-                  className="mt-7 inline-flex items-center gap-2 font-bold text-red-500 hover:text-red-400"
-                >
-                  BOOK YOUR SLOT <ArrowRight size={16} />
-                </a>
-              </motion.div>
-            );
-          })}
+  <div className="grid gap-8 md:grid-cols-3">
+    {[
+      {
+        name: "PC GAMING",
+        price: "₹100",
+        detail: "High-performance PCs for competitive gaming.",
+        image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=85",
+      },
+      {
+        name: "PLAYSTATION",
+        price: "₹150",
+        detail: "Experience console gaming with your friends.",
+        image: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=900&q=85",
+      },
+      {
+        name: "VIP GAMING",
+        price: "₹250",
+        detail: "Enjoy a premium gaming experience.",
+        image: "https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=85",
+      },
+    ].map((zone) => (
+      <motion.div
+        key={zone.name}
+        whileHover={{ y: -10 }}
+        className="group overflow-hidden rounded-2xl border border-white/10 bg-[#111] transition hover:border-red-500 hover:shadow-[0_0_30px_rgba(220,38,38,0.2)]"
+      >
+        <div
+          className="h-56 bg-cover bg-center transition duration-500 group-hover:scale-105"
+          style={{ backgroundImage: `url(${zone.image})` }}
+        />
+
+        <div className="p-7">
+          <h3 className="text-2xl font-black">{zone.name}</h3>
+
+          <p className="mt-3 min-h-12 text-sm leading-6 text-gray-400">
+            {zone.detail}
+          </p>
+
+          <p className="mt-6 text-3xl font-black text-red-500">
+            {zone.price}
+            <span className="text-sm font-normal text-gray-500">
+              {" "}/ hour
+            </span>
+          </p>
+
+          <a
+            href="#contact"
+            className="mt-7 inline-flex items-center gap-2 font-bold text-white transition group-hover:text-red-500"
+          >
+            BOOK YOUR SLOT →
+          </a>
         </div>
-      </section>
+      </motion.div>
+    ))}
+  </div>
+</section>
 
       <section id="about" className="border-y border-white/10 bg-[#101010] px-8 py-20 text-center">
         <p className="font-bold tracking-[0.3em] text-red-500">MORE THAN JUST GAMING</p>
