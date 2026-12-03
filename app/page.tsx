@@ -22,6 +22,30 @@ const [bookingDate, setBookingDate] = useState("");
   };
 
   const totalPrice = prices[selectedZone] * hours;
+  const confirmBooking = () => {
+  const existingBookings = JSON.parse(
+    localStorage.getItem("firezoneBookings") || "[]"
+  );
+
+  const newBooking = {
+    id: Date.now(),
+    name: customerName,
+    email: customerEmail,
+    phone: customerPhone,
+    zone: selectedZone,
+    date: bookingDate,
+    hours: hours,
+    total: totalPrice,
+    status: "Pending",
+  };
+
+  localStorage.setItem(
+    "firezoneBookings",
+    JSON.stringify([...existingBookings, newBooking])
+  );
+
+  setShowConfirmation(true);
+};
   return (
     <main className="min-h-screen overflow-hidden bg-[#080808] text-white">
       <nav className="flex items-center justify-between border-b border-white/10 px-8 py-6">
@@ -332,7 +356,7 @@ const [bookingDate, setBookingDate] = useState("");
 
         <button
           type="button"
-          onClick={() => setShowConfirmation(true)}
+          onClick={confirmBooking}
           className="mt-10 w-full rounded-xl bg-red-600 py-4 font-black tracking-wider text-white transition hover:bg-red-700"
         >
           CONFIRM BOOKING

@@ -1,0 +1,146 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { LayoutDashboard, Users, CalendarDays, CheckCircle, Clock } from "lucide-react";
+
+export default function AdminPage() {
+ const [bookings, setBookings] = useState<any[]>([]);
+ useEffect(() => {
+  const savedBookings = localStorage.getItem("firezoneBookings");
+
+  if (savedBookings) {
+    setBookings(JSON.parse(savedBookings));
+  }
+}, []);
+  const updateStatus = (id: number, status: string) => {
+    setBookings((currentBookings) =>
+      currentBookings.map((booking) =>
+        booking.id === id ? { ...booking, status } : booking
+      )
+    );
+  };
+
+  return (
+    <main className="min-h-screen bg-black px-6 py-10 text-white">
+      <div className="mx-auto max-w-7xl">
+
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="font-bold tracking-[0.3em] text-red-500">
+              FIREZONE CONTROL CENTER
+            </p>
+            <h1 className="mt-2 text-4xl font-black">
+              ADMIN <span className="text-red-600">DASHBOARD</span>
+            </h1>
+          </div>
+
+          <div className="rounded-xl border border-red-900 bg-zinc-900 px-5 py-3">
+            <span className="font-bold text-red-500">●</span> Admin Panel
+          </div>
+        </div>
+
+        <div className="mb-10 grid gap-5 md:grid-cols-3">
+
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+            <Users className="mb-4 text-red-500" size={30} />
+            <p className="text-zinc-400">Total Bookings</p>
+            <h2 className="mt-2 text-4xl font-black">{bookings.length}</h2>
+          </div>
+
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+            <Clock className="mb-4 text-yellow-500" size={30} />
+            <p className="text-zinc-400">Pending Bookings</p>
+            <h2 className="mt-2 text-4xl font-black">
+              {bookings.filter((b) => b.status === "Pending").length}
+            </h2>
+          </div>
+
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6">
+            <CheckCircle className="mb-4 text-green-500" size={30} />
+            <p className="text-zinc-400">Confirmed Bookings</p>
+            <h2 className="mt-2 text-4xl font-black">
+              {bookings.filter((b) => b.status === "Confirmed").length}
+            </h2>
+          </div>
+
+        </div>
+
+        <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+          <div className="border-b border-zinc-800 p-6">
+            <h2 className="text-2xl font-bold">Customer Bookings</h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              View and manage gaming reservations.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-225 text-left">
+              <thead className="bg-zinc-950 text-sm text-zinc-400">
+                <tr>
+                  <th className="p-4">Customer</th>
+                  <th className="p-4">Gaming Zone</th>
+                  <th className="p-4">Date</th>
+                  <th className="p-4">Total</th>
+                  <th className="p-4">Status</th>
+                  <th className="p-4">Manage</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {bookings.map((booking) => (
+                  <tr key={booking.id} className="border-t border-zinc-800">
+                    <td className="p-4">
+                      <p className="font-bold">{booking.name}</p>
+                      <p className="text-xs text-zinc-400">{booking.email}</p>
+                      <p className="text-xs text-zinc-400">{booking.phone}</p>
+                    </td>
+
+                    <td className="p-4">
+                      {booking.zone}
+                      <p className="text-xs text-zinc-400">
+                        {booking.hours} hours
+                      </p>
+                    </td>
+
+                    <td className="p-4">{booking.date}</td>
+
+                    <td className="p-4 font-bold text-red-500">
+                      ₹{booking.total}
+                    </td>
+
+                    <td className="p-4">
+                      <span className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        booking.status === "Confirmed"
+                          ? "bg-green-500/10 text-green-400"
+                          : booking.status === "Completed"
+                          ? "bg-blue-500/10 text-blue-400"
+                          : "bg-yellow-500/10 text-yellow-400"
+                      }`}>
+                        {booking.status}
+                      </span>
+                    </td>
+
+                    <td className="p-4">
+                      <select
+                        value={booking.status}
+                        onChange={(e) =>
+                          updateStatus(booking.id, e.target.value)
+                        }
+                        className="rounded-lg border border-zinc-700 bg-black p-2 text-sm text-white"
+                      >
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Completed">Completed</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  );
+}
