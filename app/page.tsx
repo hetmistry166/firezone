@@ -22,29 +22,34 @@ const [bookingDate, setBookingDate] = useState("");
   };
 
   const totalPrice = prices[selectedZone] * hours;
-  const confirmBooking = () => {
-  const existingBookings = JSON.parse(
-    localStorage.getItem("firezoneBookings") || "[]"
-  );
+  const confirmBooking = async () => {
+  try {
+    const response = await fetch("/api/bookings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: customerName,
+        email: customerEmail,
+        phone: customerPhone,
+        zone: selectedZone,
+        date: bookingDate,
+        hours: hours,
+      }),
+    });
 
-  const newBooking = {
-    id: Date.now(),
-    name: customerName,
-    email: customerEmail,
-    phone: customerPhone,
-    zone: selectedZone,
-    date: bookingDate,
-    hours: hours,
-    total: totalPrice,
-    status: "Pending",
-  };
+    const result = await response.json();
 
-  localStorage.setItem(
-    "firezoneBookings",
-    JSON.stringify([...existingBookings, newBooking])
-  );
+    if (!response.ok) {
+      alert(result.message || "Booking failed.");
+      return;
+    }
 
-  setShowConfirmation(true);
+    setShowConfirmation(true);
+  } catch {
+    alert("Unable to connect to the server. Please try again.");
+  }
 };
   return (
     <main className="min-h-screen overflow-hidden bg-[#080808] text-white">
@@ -277,7 +282,7 @@ const [bookingDate, setBookingDate] = useState("");
     type="date"
     value={bookingDate}
     onChange={(e) => setBookingDate(e.target.value)}
-    min={new Date().toISOString().split("T")[0]}
+    
     className="w-full rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-white outline-none focus:border-red-500"
   />
 </div>
@@ -365,46 +370,36 @@ const [bookingDate, setBookingDate] = useState("");
     </div>
 
     {showConfirmation && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-        <div className="w-full max-w-md rounded-2xl border border-red-600 bg-zinc-950 p-8 text-center">
-          <div className="mb-4 text-5xl">🎮</div>
-          <h3 className="text-3xl font-black text-white">
-            READY TO PLAY!
-          </h3>
-          <p className="mt-4 text-zinc-400">
-           Your booking selection is ready, {customerName}!
-           {selectedZone} · {hours} Hour(s)
-           <p className="mt-2 text-sm text-zinc-400">
-  Email: {customerEmail}
-</p>
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <div className="w-full max-w-md rounded-2xl border border-red-600 bg-zinc-950 p-8 text-center">
+      <div className="mb-4 text-5xl">🎮</div>
 
-<p className="mt-1 text-sm text-zinc-400">
-  Phone: {customerPhone}
-</p>
+      <h3 className="text-3xl font-black text-white">
+        READY TO PLAY!
+      </h3>
 
-<p className="mt-1 text-sm text-zinc-400">
-  Booking Date: {bookingDate}
-</p>
-          </p>
-          <p className="mt-4 font-bold text-white">
-            {selectedZone} · {hours} Hour(s)
-          </p>
-          <p className="mt-2 text-3xl font-black text-red-500">
-            ₹{totalPrice}
-          </p>
-          <p className="mt-3 text-xs text-zinc-500">
-            This is a demo confirmation. No reservation or payment has been made.
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowConfirmation(false)}
-            className="mt-6 w-full rounded-xl bg-red-600 py-3 font-bold text-white hover:bg-red-700"
-          >
-            CLOSE
-          </button>
-        </div>
-      </div>
-    )}
+      <p className="mt-4 text-zinc-400">
+        Your booking selection is ready, {customerName}!
+      </p>
+
+      <p className="mt-2 text-sm text-zinc-400">
+        Email: {customerEmail}
+      </p>
+
+      <p className="mt-1 text-sm text-zinc-400">
+        Phone: {customerPhone}
+      </p>
+
+      <p className="mt-1 text-sm text-zinc-400">
+        Booking Date: {bookingDate}
+      </p>
+
+      <p className="mt-4 font-bold text-white">
+        {selectedZone} · {hours} Hour(s)
+      </p>
+    </div>
+  </div>
+)}
 
   </div>
 </section>

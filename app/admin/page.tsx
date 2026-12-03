@@ -75,11 +75,23 @@ const exportBookings = () => {
   checkLogin();
 }, []);
  useEffect(() => {
-  const savedBookings = localStorage.getItem("firezoneBookings");
+  const loadBookings = async () => {
+    try {
+      const response = await fetch("/api/admin/bookings");
 
-  if (savedBookings) {
-    setBookings(JSON.parse(savedBookings));
-  }
+      if (!response.ok) {
+        throw new Error("Failed to load bookings");
+      }
+
+      const result = await response.json();
+      setBookings(result.bookings);
+    } catch (error) {
+      console.error("Error loading bookings:", error);
+      alert("Could not load bookings.");
+    }
+  };
+
+  loadBookings();
 }, []);
 const filteredBookings = bookings.filter((booking) => {
   const matchesSearch = `${booking.name} ${booking.email} ${booking.phone}`
@@ -91,39 +103,59 @@ const filteredBookings = bookings.filter((booking) => {
 
   return matchesSearch && matchesStatus;
 });
-  const updateStatus = (id: number, status: string) => {
-  setBookings((currentBookings) => {
-    const updatedBookings = currentBookings.map((booking) =>
-      booking.id === id ? { ...booking, status } : booking
-    );
+  const updateStatus = async (id: number, status: string) => {
+  try {
+    const response = await fetch("/api/admin/bookings", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, status }),
+    });
 
-    localStorage.setItem(
-      "firezoneBookings",
-      JSON.stringify(updatedBookings)
-    );
+    if (!response.ok) {
+      throw new Error("Failed to update booking status");
+    }
 
-    return updatedBookings;
-  });
+    setBookings((currentBookings) =>
+      currentBookings.map((booking) =>
+        booking.id === id ? { ...booking, status } : booking
+      )
+    );
+  } catch (error) {
+    console.error("Status update error:", error);
+    alert("Could not update booking status.");
+  }
 };
 
-const deleteBooking = (id: number) => {
+const deleteBooking = async (id: number) => {
   const confirmDelete = window.confirm(
     "Are you sure you want to delete this booking?"
   );
 
   if (!confirmDelete) return;
-  setBookings((currentBookings) => {
-    const updatedBookings = currentBookings.filter(
-      (booking) => booking.id !== id
+
+  try {
+    const response = await fetch("/api/admin/bookings", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to delete booking");
+    }
+
+    setBookings((currentBookings) =>
+      currentBookings.filter((booking) => booking.id !== id)
     );
 
-    localStorage.setItem(
-      "firezoneBookings",
-      JSON.stringify(updatedBookings)
-    );
-
-    return updatedBookings;
-  });
+  } catch (error) {
+    console.error("Delete booking error:", error);
+    alert("Could not delete booking.");
+  }
 };
 if (checkingLogin) {
   return (
