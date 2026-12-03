@@ -454,37 +454,78 @@ if (!hasEntered) {
       </div>
     </div>
 
-    {showConfirmation && (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-    <div className="w-full max-w-md rounded-2xl border border-red-600 bg-zinc-950 p-8 text-center">
-      <div className="mb-4 text-5xl">🎮</div>
+  {showConfirmation && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/90 p-4">
+    <div
+      id="firezone-receipt"
+      className="w-full max-w-lg rounded-2xl border border-red-600 bg-zinc-950 p-8 text-white shadow-2xl"
+    >
+      <div className="text-center">
+        <h2 className="text-3xl font-black tracking-widest">
+          FIRE<span className="text-red-500">ZONE</span>
+        </h2>
+        <p className="mt-2 text-xs tracking-[0.3em] text-zinc-400">
+          GAMING ARENA BOOKING RECEIPT
+        </p>
+        <div className="my-6 border-t border-dashed border-zinc-700" />
+        <p className="text-sm text-green-400">BOOKING CONFIRMED</p>
+        <h3 className="mt-2 text-2xl font-black text-red-500">
+          #{bookingId}
+        </h3>
+      </div>
 
-      <h3 className="text-3xl font-black text-white">
-        READY TO PLAY!
-      </h3>
-      <p className="mt-3 font-bold text-red-500">
-  Booking ID: #{bookingId}
-</p>
+      <div className="my-6 space-y-4 text-sm">
+        <div className="flex justify-between gap-4">
+          <span className="text-zinc-400">Customer</span>
+          <span className="font-bold">{customerName}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span className="text-zinc-400">Email</span>
+          <span>{customerEmail}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span className="text-zinc-400">Phone</span>
+          <span>{customerPhone}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span className="text-zinc-400">Booking Date</span>
+          <span>{bookingDate}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span className="text-zinc-400">Gaming Zone</span>
+          <span className="font-bold">{selectedZone}</span>
+        </div>
+        <div className="flex justify-between gap-4">
+          <span className="text-zinc-400">Duration</span>
+          <span>{hours} Hour(s)</span>
+        </div>
+      </div>
 
-      <p className="mt-4 text-zinc-400">
-        Your booking selection is ready, {customerName}!
+      <div className="border-t border-dashed border-zinc-700 pt-5">
+        <div className="flex justify-between text-lg font-black">
+          <span>TOTAL AMOUNT</span>
+          <span className="text-2xl text-red-500">₹{totalPrice}</span>
+        </div>
+      </div>
+
+      <p className="mt-6 text-center text-xs text-zinc-500">
+        Thank you for choosing FIREZONE. Play without limits!
       </p>
 
-      <p className="mt-2 text-sm text-zinc-400">
-        Email: {customerEmail}
-      </p>
-
-      <p className="mt-1 text-sm text-zinc-400">
-        Phone: {customerPhone}
-      </p>
-
-      <p className="mt-1 text-sm text-zinc-400">
-        Booking Date: {bookingDate}
-      </p>
-
-      <p className="mt-4 font-bold text-white">
-        {selectedZone} · {hours} Hour(s)
-      </p>
+      <div className="mt-8 flex gap-3 print:hidden">
+        <button
+          onClick={() => window.print()}
+          className="flex-1 rounded-lg bg-red-600 py-3 font-bold hover:bg-red-500"
+        >
+          PRINT / SAVE PDF
+        </button>
+        <button
+          onClick={() => setShowConfirmation(false)}
+          className="flex-1 rounded-lg border border-zinc-700 py-3 font-bold hover:bg-zinc-800"
+        >
+          CLOSE
+        </button>
+      </div>
     </div>
   </div>
 )}
