@@ -15,6 +15,8 @@ export default function Home() {
 const [customerEmail, setCustomerEmail] = useState("");
 const [customerPhone, setCustomerPhone] = useState("");
 const [bookingDate, setBookingDate] = useState("");
+const [hasEntered, setHasEntered] = useState(false);
+const [isFiring, setIsFiring] = useState(false);
 
   const prices: { [key: string]: number } = {
     "PC Gaming": 100,
@@ -76,6 +78,57 @@ if (!/^[6-9]\d{9}$/.test(customerPhone)) {
     alert("Unable to connect to the server. Please try again.");
   }
 };
+const enterWebsite = () => {
+  setIsFiring(true);
+
+  setTimeout(() => {
+    setHasEntered(true);
+    setIsFiring(false);
+  }, 1000);
+};
+
+if (!hasEntered) {
+  return (
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(180,0,0,0.25),transparent_60%)]" />
+
+      {isFiring && (
+        <div className="absolute inset-0 z-20 animate-pulse bg-red-500/40" />
+      )}
+
+      <div className="relative z-10 text-center">
+        <p className="mb-5 text-sm font-bold tracking-[0.6em] text-red-500">
+          WELCOME TO
+        </p>
+
+        <h1 className="text-6xl font-black tracking-widest sm:text-8xl">
+          FIRE<span className="text-red-500">ZONE</span>
+        </h1>
+
+        <p className="mt-5 text-sm tracking-[0.3em] text-zinc-400">
+          PLAY WITHOUT LIMITS
+        </p>
+
+        <div className="my-12 flex justify-center">
+          <div className={`h-2 w-32 rounded-full bg-red-600 shadow-[0_0_25px_#ef4444] ${isFiring ? "animate-ping" : "animate-pulse"}`} />
+        </div>
+
+        <button
+          onClick={enterWebsite}
+          disabled={isFiring}
+          className="rounded-lg border border-red-500 bg-red-600 px-10 py-4 font-black tracking-widest shadow-[0_0_30px_rgba(239,68,68,0.4)] transition hover:scale-105 hover:bg-red-500 disabled:opacity-70"
+        >
+          {isFiring ? "FIRING..." : "CLICK TO ENTER"}
+        </button>
+
+        <p className="mt-6 text-xs tracking-widest text-zinc-600">
+          ENTER THE GAMING ARENA
+        </p>
+      </div>
+    </main>
+  );
+}
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#080808] text-white">
       <nav className="flex items-center justify-between border-b border-white/10 px-8 py-6">
@@ -90,6 +143,9 @@ if (!/^[6-9]\d{9}$/.test(customerPhone)) {
           <a href="#contact" className="hover:text-red-500">Contact</a>
           <a href="/booking-status" className="hover:text-red-500">
   Check Booking
+</a>
+<a href="/admin-login" className="font-bold text-red-500 hover:text-red-400">
+  ADMIN LOGIN
 </a>
         </div>
 
