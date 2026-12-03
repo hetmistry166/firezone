@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { Users, CheckCircle, Clock, LogOut, Trash2 } from "lucide-react";
 
 export default function AdminPage() {
- const [bookings, setBookings] = useState<any[]>([]);const [checkingLogin, setCheckingLogin] = useState(true);
+ const [bookings, setBookings] = useState<any[]>([]);
+ const [searchTerm, setSearchTerm] = useState("");
+ const [checkingLogin, setCheckingLogin] = useState(true);
  const handleLogout = async () => {
   await fetch("/api/admin/logout", {
     method: "POST",
@@ -36,6 +38,11 @@ export default function AdminPage() {
     setBookings(JSON.parse(savedBookings));
   }
 }, []);
+const filteredBookings = bookings.filter((booking) =>
+  `${booking.name} ${booking.email} ${booking.phone}`
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase())
+);
   const updateStatus = (id: number, status: string) => {
   setBookings((currentBookings) => {
     const updatedBookings = currentBookings.map((booking) =>
@@ -129,6 +136,13 @@ if (checkingLogin) {
         <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
           <div className="border-b border-zinc-800 p-6">
             <h2 className="text-2xl font-bold">Customer Bookings</h2>
+            <input
+  type="text"
+  placeholder="Search by name, email or phone..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  className="mt-4 w-full rounded-xl border border-zinc-700 bg-black p-3 text-white outline-none focus:border-red-500"
+/>
             <p className="mt-1 text-sm text-zinc-400">
               View and manage gaming reservations.
             </p>
@@ -148,7 +162,7 @@ if (checkingLogin) {
               </thead>
 
               <tbody>
-                {bookings.map((booking) => (
+               {filteredBookings.map((booking) => (
                   <tr key={booking.id} className="border-t border-zinc-800">
                     <td className="p-4">
                       <p className="font-bold">{booking.name}</p>
