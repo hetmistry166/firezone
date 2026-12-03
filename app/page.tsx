@@ -1,10 +1,23 @@
 
 "use client";
 
+
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Gamepad2, Zap, Trophy, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function Home() {
+  const [selectedZone, setSelectedZone] = useState("PC Gaming");
+  const [hours, setHours] = useState(1);
+  const [showConfirmation, setShowConfirmation] = useState(false);
+
+  const prices: { [key: string]: number } = {
+    "PC Gaming": 100,
+    "PlayStation": 150,
+    "VIP Gaming": 250,
+  };
+
+  const totalPrice = prices[selectedZone] * hours;
   return (
     <main className="min-h-screen overflow-hidden bg-[#080808] text-white">
       <nav className="flex items-center justify-between border-b border-white/10 px-8 py-6">
@@ -184,6 +197,140 @@ export default function Home() {
         <p>© 2026 FIREZONE. ALL RIGHTS RESERVED.</p>
         <p className="font-bold tracking-widest text-white">BUILT FOR GAMERS.</p>
       </footer>
+      {/* PREMIUM BOOKING SECTION */}
+<section id="booking" className="bg-zinc-950 px-6 py-24">
+  <div className="mx-auto max-w-5xl">
+
+    <div className="mb-12 text-center">
+      <p className="mb-3 font-bold tracking-[0.3em] text-red-500">
+        RESERVE YOUR SPOT
+      </p>
+      <h2 className="text-4xl font-black text-white md:text-6xl">
+        BOOK YOUR <span className="text-red-600">ARENA.</span>
+      </h2>
+      <p className="mt-4 text-zinc-400">
+        Choose your gaming experience and get ready to play.
+      </p>
+    </div>
+
+    <div className="grid gap-10 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 md:grid-cols-2 md:p-10">
+
+      <div>
+        <h3 className="mb-6 text-2xl font-bold text-white">
+          Select Your Gaming Zone
+        </h3>
+
+        <div className="space-y-4">
+          {Object.entries(prices).map(([zone, price]) => (
+            <button
+              key={zone}
+              type="button"
+              onClick={() => setSelectedZone(zone)}
+              className={`w-full rounded-xl border p-5 text-left transition ${
+                selectedZone === zone
+                  ? "border-red-600 bg-red-600/10"
+                  : "border-zinc-700 bg-zinc-950 hover:border-red-500"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-white">{zone}</span>
+                <span className="font-bold text-red-500">₹{price}/hr</span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <h3 className="mb-4 mt-8 text-xl font-bold text-white">
+          Select Duration
+        </h3>
+
+        <select
+          value={hours}
+          onChange={(e) => setHours(Number(e.target.value))}
+          className="w-full rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-white outline-none focus:border-red-500"
+        >
+          <option value={1}>1 Hour</option>
+          <option value={2}>2 Hours</option>
+          <option value={3}>3 Hours</option>
+          <option value={4}>4 Hours</option>
+          <option value={5}>5 Hours</option>
+        </select>
+      </div>
+
+      <div className="flex flex-col justify-between rounded-xl border border-red-900/50 bg-black p-6">
+        <div>
+          <p className="text-sm font-bold tracking-widest text-zinc-500">
+            YOUR BOOKING SUMMARY
+          </p>
+
+          <h3 className="mt-6 text-3xl font-black text-white">
+            {selectedZone}
+          </h3>
+
+          <div className="mt-8 space-y-4 text-zinc-400">
+            <div className="flex justify-between">
+              <span>Duration</span>
+              <span className="text-white">{hours} Hours</span>
+            </div>
+
+            <div className="flex justify-between">
+              <span>Price per hour</span>
+              <span className="text-white">₹{prices[selectedZone]}</span>
+            </div>
+
+            <div className="border-t border-zinc-800 pt-5">
+              <div className="flex justify-between">
+                <span className="font-bold text-white">Total Amount</span>
+                <span className="text-3xl font-black text-red-500">
+                  ₹{totalPrice}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowConfirmation(true)}
+          className="mt-10 w-full rounded-xl bg-red-600 py-4 font-black tracking-wider text-white transition hover:bg-red-700"
+        >
+          CONFIRM BOOKING
+        </button>
+      </div>
+    </div>
+
+    {showConfirmation && (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+        <div className="w-full max-w-md rounded-2xl border border-red-600 bg-zinc-950 p-8 text-center">
+          <div className="mb-4 text-5xl">🎮</div>
+          <h3 className="text-3xl font-black text-white">
+            READY TO PLAY!
+          </h3>
+          <p className="mt-4 text-zinc-400">
+            Your booking selection is ready.
+          </p>
+          <p className="mt-4 font-bold text-white">
+            {selectedZone} · {hours} Hour(s)
+          </p>
+          <p className="mt-2 text-3xl font-black text-red-500">
+            ₹{totalPrice}
+          </p>
+          <p className="mt-3 text-xs text-zinc-500">
+            This is a demo confirmation. No reservation or payment has been made.
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowConfirmation(false)}
+            className="mt-6 w-full rounded-xl bg-red-600 py-3 font-bold text-white hover:bg-red-700"
+          >
+            CLOSE
+          </button>
+        </div>
+      </div>
+    )}
+
+  </div>
+</section>
     </main>
   );
 }
