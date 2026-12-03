@@ -31,7 +31,22 @@ export default function Home() {
         id="home"
         className="relative flex min-h-[85vh] items-center px-8 py-20 md:px-20"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_50%,rgba(220,38,38,0.18),transparent_55%)]" />
+       
+<div
+  className="absolute inset-0 bg-cover bg-center opacity-70"
+  style={{
+    backgroundImage: `
+      linear-gradient(
+        to right,
+        #080808 0%,
+        rgba(8,8,8,0.85) 35%,
+        rgba(8,8,8,0.25) 100%
+      ),
+      url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1800&q=85')
+    `,
+  }}
+/>
+<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_50%,rgba(220,38,38,0.2),transparent_55%)]" />
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
