@@ -7,6 +7,48 @@ export default function AdminPage() {
  const [bookings, setBookings] = useState<any[]>([]);
  const [searchTerm, setSearchTerm] = useState("");
 const [statusFilter, setStatusFilter] = useState("All");
+const exportBookings = () => {
+  const headers = [
+    "Name",
+    "Email",
+    "Phone",
+    "Gaming Zone",
+    "Date",
+    "Hours",
+    "Total",
+    "Status",
+  ];
+
+  const rows = filteredBookings.map((booking) => [
+    booking.name,
+    booking.email,
+    booking.phone,
+    booking.zone,
+    booking.date,
+    booking.hours,
+    booking.total,
+    booking.status,
+  ]);
+
+  const csvContent = [headers, ...rows]
+    .map((row) =>
+      row.map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
+    )
+    .join("\n");
+
+  const blob = new Blob([csvContent], {
+    type: "text/csv;charset=utf-8;",
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "firezone-bookings.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
  const [checkingLogin, setCheckingLogin] = useState(true);
  const handleLogout = async () => {
   await fetch("/api/admin/logout", {
@@ -142,6 +184,12 @@ if (checkingLogin) {
         <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
           <div className="border-b border-zinc-800 p-6">
             <h2 className="text-2xl font-bold">Customer Bookings</h2>
+            <button
+  onClick={exportBookings}
+  className="mb-4 rounded-xl bg-red-600 px-5 py-3 font-bold text-white transition hover:bg-red-700"
+>
+  Export Bookings (CSV)
+</button>
             <input
               type="text"
               placeholder="Search by name, email or phone..."
